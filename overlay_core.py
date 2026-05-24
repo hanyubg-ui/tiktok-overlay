@@ -30,16 +30,48 @@ def find_font() -> str | None:
             "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
         ],
         "Linux": [
-            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         ],
     }
     for p in bold.get(system, []):
         if os.path.exists(p):
             return p
+
+    # Linux: fc-list でシステムの日本語フォントを検索
+    if system == "Linux":
+        try:
+            import subprocess, glob as _glob
+            r = subprocess.run(
+                ["fc-list", ":lang=ja", "--format=%{file}\n"],
+                capture_output=True, text=True, timeout=5,
+            )
+            if r.returncode == 0:
+                for line in r.stdout.splitlines():
+                    f = line.strip()
+                    if f and os.path.exists(f):
+                        return f
+        except Exception:
+            pass
+        # グロブで広範囲に探す
+        import glob as _glob
+        for pat in [
+            "/usr/share/fonts/**/*CJK*Bold*.ttc",
+            "/usr/share/fonts/**/*CJK*Bold*.otf",
+            "/usr/share/fonts/**/*Noto*Bold*.ttf",
+            "/usr/share/fonts/**/*.ttc",
+            "/usr/share/fonts/**/*.otf",
+        ]:
+            hits = _glob.glob(pat, recursive=True)
+            if hits:
+                return hits[0]
+
+    # リポジトリ内 fonts/ フォルダ（バンドルフォント）
     local = Path(__file__).parent / "fonts"
-    for ttf in local.glob("*.tt[fc]"):
+    for ttf in sorted(local.glob("*.tt[fc]")):
         return str(ttf)
     return None
 
