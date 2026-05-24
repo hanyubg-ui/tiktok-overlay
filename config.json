@@ -1,0 +1,18 @@
+{
+  "_comment": "Pattern B（フォルダ監視）用の設定ファイル",
+
+  "input_dir": "input_videos",
+  "output_dir": "output_videos",
+
+  "usernames": [
+    "@userA"
+  ],
+
+  "message": "たくさんのギフトありがとう！🎁",
+
+  "position": "top",
+
+  "bg_opacity": 0.65,
+
+  "font_path": null
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+input_videos/
+output_videos/
+bgm/
+chk_*.png
+*.mp4
+*.mov
+*.m4v
+.env
