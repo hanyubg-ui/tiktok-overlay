@@ -122,6 +122,7 @@ for i, text in enumerate(_PRESETS[cat]):
     with col2:
         if st.button(text, key=f"preset_{cat}_{i}", use_container_width=True):
             st.session_state.message = text
+            st.session_state.msg_input = text
 
 message = st.text_input(
     "メッセージ（直接編集可）",
